@@ -1,21 +1,64 @@
+# Two Sum
 
-# Problem: Two Sum (Easy)
+**Difficulty:** Easy  
+**LeetCode:** https://leetcode.com/problems/two-sum/
 
-**Link:** https://leetcode.com/problems/two-sum/
+## Problem Summary
 
-### Approach
+Given an integer array and a target value, find the two different indices whose values add up to the target.
 
-I used the brute-force approach with two nested loops.
-The program checks every possible pair of elements.
-If their sum equals the target, their indices are returned.
+## Approach
 
-### Complexity
+The beginner-friendly solution checks every possible pair using two loops. Once a pair adds up to the target, it returns their indices. The LeetCode function allocates space for the two returned indices.
 
-- Time: O(n²)
-- Space: O(1) auxiliary space
+## Complexity
 
-### Notes
+- **Time:** O(n²), because every possible pair may be checked.
+- **Space:** O(1) extra working space, excluding the two-element result array.
 
-Tested using a normal array and duplicate numbers.
-Learned how to find two elements whose sum equals
-a given target.
+## Test Cases
+
+The local `main()` prints expected and actual outputs:
+
+| Input | Expected |
+|---|---|
+| `[2, 7, 11, 15]`, target `9` | `[0, 1]` |
+| `[3, 3]`, target `6` | `[0, 1]` |
+| `[1, 2, 4]`, target `20` | No solution |
+
+## What I Learned
+
+I practiced nested loops, checking pairs, and returning dynamically allocated results from a C function.
+
+## LeetCode Submission Function
+
+```c
+#include <stdlib.h>
+
+int* twoSum(int* nums, int numsSize, int target, int* returnSize)
+{
+    *returnSize = 0;
+
+    for (int i = 0; i < numsSize; i++)
+    {
+        for (int j = i + 1; j < numsSize; j++)
+        {
+            if (nums[i] + nums[j] == target)
+            {
+                int* answer = malloc(2 * sizeof(int));
+                if (answer == NULL)
+                {
+                    return NULL;
+                }
+
+                answer[0] = i;
+                answer[1] = j;
+                *returnSize = 2;
+                return answer;
+            }
+        }
+    }
+
+    return NULL;
+}
+```

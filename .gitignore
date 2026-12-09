@@ -1,0 +1,4 @@
+# Local GCC build outputs
+*.exe
+*.o
+*.out
